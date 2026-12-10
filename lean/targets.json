@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-210755-0C01-GridAndCylinderDominationGrowth",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that as $m,n\\to\\infty$ jointly, the per-vertex growth rates of the numbers of dominating sets in the grid and the cylinder converge to the same limit. More precisely, prove that some $\\mu\\in[1,2]$ has the following property. For every $\\varepsilon>0$ there is an integer $N\\ge3$ such that for all integers $m,n\\ge N$ both inequalities hold.\n\n$$\\left|g(m,n)^{1/(mn)}-\\mu\\right|<\\varepsilon\\qquad\\text{and}\\qquad\\left|c(m,n)^{1/(mn)}-\\mu\\right|<\\varepsilon.$$\n\nThe two dimensions may grow independently, with unrestricted aspect ratio.",
+          "title": "Mertens’s conjecture on equal domination growth for grids and cylinders",
+          "value": "It determines whether changing the boundary from a grid to a cylinder changes the exponential growth rate of the number of all dominating sets when both dimensions grow independently."
+        },
+        "zh": {
+          "statement": "证明当 $m,n$ 同时趋于无穷时，方格图与圆柱图的支配集数的每顶点指数增长率收敛到同一极限。具体地，证明存在 $\\mu\\in[1,2]$，使得对每个 $\\varepsilon>0$，都存在整数 $N\\ge3$，对任意整数 $m,n\\ge N$，下列两个不等式同时成立。\n\n$$\\left|g(m,n)^{1/(mn)}-\\mu\\right|<\\varepsilon,\\qquad\\left|c(m,n)^{1/(mn)}-\\mu\\right|<\\varepsilon.$$\n\n两个维度可独立增长，长宽比任意。",
+          "title": "默滕斯关于方格图与圆柱图支配集增长率相等的猜想",
+          "value": "它确定当两个维度独立增长时，将方格图的边界改为圆柱图的周期边界是否会改变全部支配集数的指数增长率。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Stephan Mertens"
+        ],
+        "locator": "Section 5, p. 20, paragraph immediately after equation (22) in arXiv v1. Equations (15)–(16) give the joint growth limit and pp. 1–2 give the definitions.",
+        "path": "README.md",
+        "prior_credit": "Stephan Mertens posed the equality conjecture and gave numerical estimates for both growth rates in 2024. Trureturing gives a complete proof in MertensGridGrowth.result.",
+        "revision": "e757335d9d11def3ceb79caa3b4e79c4bf9428d6",
+        "sha256": "8cd758a1d82cc12c1385be601cfea6b895c5594e479b03c4544d6ee9481306dc"
+      },
+      "state": "preparing",
+      "target_digest": "58130d2eada226848dee1bb8b5b121e6725e7212042e5ff23e5763e6d63e98e8"
+    }
+  }
 }
