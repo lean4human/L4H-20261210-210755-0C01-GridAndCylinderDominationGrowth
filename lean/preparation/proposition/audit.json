@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The cutoff admits a three-vertex cycle. For the finite family, a path of size one is the graph on a single vertex.",
+      "clause": "graph-families",
+      "conclusion": "The first error measures the grid count and the second error measures the cylinder count for the same labelled vertex set.",
+      "definitions": "The grid uses two path factors, and the cylinder uses a cycle in the first factor and a path in the second, as on p. 2.",
+      "dependencies": "Mathlib supplies pathGraph, cycleGraph, the Cartesian product of simple graphs, and the finite types Fin m and Fin n.",
+      "hypotheses": "The first dimension is at least three for the ordinary cycle and the second is positive under the tail bounds.",
+      "nonvacuity": "For any eligible m and n, both products are defined on the same finite set of m times n vertices.",
+      "quantifiers": "Both graph expressions are evaluated at each pair of dimensions quantified in the same tail.",
+      "scope_and_credit": "These graph choices come from Mertens on p. 2. The conjecture compares these two families and the cylinder wraps the m coordinate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full subset always qualifies. The empty subset fails for graphs in the tail because their vertex types are inhabited.",
+      "clause": "ordinary-dominating-count",
+      "conclusion": "The filter cardinality counts one element per distinct dominating subset, which is the sum of ones from equation (1) at z equal to one.",
+      "definitions": "For every vertex v, the filter accepts either membership of v in S or an adjacent witness w belonging to S, matching p. 1.",
+      "dependencies": "Mathlib Finset.univ, powerset, filter and card encode the count. Adjacency comes from the chosen simple graph.",
+      "hypotheses": "The finite labelled Cartesian vertex type gives a finite powerset. Classical decidability supplies the filter predicate.",
+      "nonvacuity": "The full vertex set contributes at least one and the number of all subsets gives the upper bound 2 to the power m times n.",
+      "quantifiers": "For each subset in the powerset, the test requires the membership or adjacency disjunction for every vertex.",
+      "scope_and_credit": "Mertens defines domination on p. 1 and its size generating function in equation (1). All sizes and all labelled subsets contribute.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimensions with zero area lie outside the tail, so each root appearing in either error term uses a positive degree.",
+      "clause": "per-vertex-normalization",
+      "conclusion": "The inequalities apply to the m times n-th roots of the two counts, as in the per-vertex normalization of equations (15) and (16).",
+      "definitions": "The exponent is the real reciprocal of the natural product m times n. The base is the graph count coerced to the reals.",
+      "dependencies": "The frozen Target defines growth with Mathlib real powers and the canonical coercions from natural numbers to real numbers.",
+      "hypotheses": "At every use of growth in the conclusion, the tail yields m and n at least three and the product in the denominator is positive.",
+      "nonvacuity": "The full subset contributes to each count, so both roots have positive bases on every tested pair.",
+      "quantifiers": "Both real powers are evaluated at every dimension pair covered by the current epsilon cutoff.",
+      "scope_and_credit": "Mertens’s p. 18 uses per-vertex normalization for the growth constants. The decimal values on pp. 18 and 20 are estimates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequalities include pairs where either coordinate equals N. Restricting to sizes at least three still gives a cofinal family of tails.",
+      "clause": "joint-tail",
+      "conclusion": "Both errors hold on the entire tail. Its definition permits arbitrarily unequal sizes in either coordinate.",
+      "definitions": "The joint limit uses rectangular tails of pairs of natural numbers. A common lower bound for each coordinate describes this limit.",
+      "dependencies": "The target spells out convergence with the orders on naturals and reals. The joint tail requires no hypothesis about the ratio of dimensions.",
+      "hypotheses": "The implication requires 0 < epsilon, followed by 3 ≤ N and the separate bounds N ≤ m and N ≤ n.",
+      "nonvacuity": "Every natural cutoff has admissible pairs, including (N,N) and pairs with either coordinate arbitrarily large.",
+      "quantifiers": "Each positive real epsilon has a natural cutoff N. Every m and every n at least that same N are then admissible independently.",
+      "scope_and_credit": "Equation (16) on p. 18 displays the joint limit. Equation (17) records fixed-width limits used in the paper’s numerical estimates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The interval explicitly allows both endpoints. For each graph the all-vertex choice and the powerset bound place the roots in this interval.",
+      "clause": "common-limit",
+      "conclusion": "The two strict errors are conjoined. Their joint convergence to one mu states existence of both limits and their equality.",
+      "definitions": "Set.Icc 1 2 gives the closed interval for mu, and the two absolute values measure distance to mu in the reals.",
+      "dependencies": "The target imports Mathlib and states convergence directly. The independent upstream theorem result proves the matching JointGrowth proposition.",
+      "hypotheses": "For each positive epsilon the same N bounds both coordinates, and the graph sizes guarantee positive area for both real roots.",
+      "nonvacuity": "Arbitrarily large dimension pairs and positive epsilon values occur. The interval bound follows from the root bounds if the limits exist.",
+      "quantifiers": "One real mu in the closed interval is chosen before epsilon and the cutoff. Both graph families use that same mu for every epsilon.",
+      "scope_and_credit": "Mertens explicitly conjectures equality just after equation (22). Trureturing later proves this same joint-limit assertion in MertensGridGrowth.result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "aedec711ab418f3aff3f188ac576d63e777d9a5729e3de6cd2bdc6fa5ea2efc5",
+  "repository": "lean4human/L4H-20261210-210755-0C01-GridAndCylinderDominationGrowth",
+  "reviewer_operation": "site-review-acU36TEvBIaJAJl3x3d7Z0odwTsYmTot9ceNXIbm45s",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source defines ordinary domination and both graph families on pp. 1–2, recovers the total counts by setting z to one in equation (1), and formulates growth as a joint area-normalized limit in equations (15)–(16) on p. 18. The sentence after equation (22) on p. 20 conjectures equality for exactly those two growth constants. The frozen target counts all labelled dominating subsets, takes the specified real roots and quantifies one common limit over every sufficiently large pair. The closed-interval bound follows from full-set domination and the powerset upper bound. The adjacent torus assertion and the king-graph digit conjecture concern different graph families.",
+  "source_digest": "8cd758a1d82cc12c1385be601cfea6b895c5594e479b03c4544d6ee9481306dc",
+  "target_id": "proposition"
+}

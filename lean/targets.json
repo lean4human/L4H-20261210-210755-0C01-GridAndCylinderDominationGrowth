@@ -24,6 +24,30 @@
           "value": "它确定当两个维度独立增长时，将方格图的边界改为圆柱图的周期边界是否会改变全部支配集数的指数增长率。"
         }
       },
+      "review": {
+        "boundary_cases": "A cutoff of at least three stays within the usual cycle domain and makes both dimensions positive. Taking the maximum of any cutoff and three preserves joint convergence. The limit interval includes its endpoints.",
+        "correspondence": {
+          "conclusion": "One real value in the closed interval from one to two is the limit of both roots. Each positive tolerance is achieved simultaneously by every pair in a joint tail.",
+          "correspondence": "The two Finset counts instantiate the graph products from p. 2. Taking the reciprocal of the area gives equations (15) and (16), and the shared witness expresses the conjecture after equation (22).",
+          "definitions": "Pages 1 and 2 define ordinary domination and the two Cartesian graph products. Equation (1) at z equal to one counts all dominating subsets of a finite labelled graph.",
+          "hypotheses": "Positive dimensions and an ordinary cycle of length at least three suffice. In the limit, both coordinates are each at least a common natural cutoff of at least three.",
+          "reviewer": "site-review-acU36TEvBIaJAJl3x3d7Z0odwTsYmTot9ceNXIbm45s",
+          "scope": "The target records the full equality with joint existence on unrestricted dimension pairs. Its conclusion concerns only the grid and cylinder families named by the source conjecture.",
+          "source_statement": "Mertens conjectures equality of the grid and cylinder growth rates immediately after equation (22), arXiv v1, p. 20. Equations (15) and (16), p. 18, set the joint per-vertex normalization."
+        },
+        "dependencies": "The target imports Mathlib for graphs, finite sets, real powers and orders. Its quantifiers encode the limit directly. The later proof invokes the fixed Trureturing declaration separately.",
+        "domains": "The dimensions and cutoff are natural numbers in Lean. The source uses positive integer dimensions, so these natural dimensions cover its entire joint tail. The limit, tolerance, and normalized counts are real.",
+        "evidence": {
+          "audit_sha256": "d9d722d8a31b8eac73581e95c9882c72cc401c5239632984c743fc29be60d21c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "aedec711ab418f3aff3f188ac576d63e777d9a5729e3de6cd2bdc6fa5ea2efc5"
+        },
+        "nonvacuity": "Each tail contains arbitrarily large pairs. The entire vertex set always dominates, and the powerset bound makes each positive-area root lie in the closed interval from one to two.",
+        "preparer": "site-publication-e757335d9d11def3ceb79caa3b4e79c4bf9428d6",
+        "reviewer": "site-review-acU36TEvBIaJAJl3x3d7Z0odwTsYmTot9ceNXIbm45s",
+        "source_sha256": "8cd758a1d82cc12c1385be601cfea6b895c5594e479b03c4544d6ee9481306dc",
+        "target_digest": "58130d2eada226848dee1bb8b5b121e6725e7212042e5ff23e5763e6d63e98e8"
+      },
       "source": {
         "authors": [
           "Stephan Mertens"
@@ -34,7 +58,7 @@
         "revision": "e757335d9d11def3ceb79caa3b4e79c4bf9428d6",
         "sha256": "8cd758a1d82cc12c1385be601cfea6b895c5594e479b03c4544d6ee9481306dc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "58130d2eada226848dee1bb8b5b121e6725e7212042e5ff23e5763e6d63e98e8"
     }
   }

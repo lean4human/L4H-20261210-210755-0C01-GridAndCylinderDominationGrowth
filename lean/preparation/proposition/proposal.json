@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Write $P_k$ for the path on $k$ vertices and $C_k$ for the cycle on $k$ vertices. The grid is $P_m\\mathbin{\\square}P_n$ and the cylinder is $C_m\\mathbin{\\square}P_n$, where $\\square$ is the Cartesian graph product.",
+      "id": "graph-families",
+      "lean_fragment": "        |growth (count (pathGraph m □ pathGraph n)) m n - μ| < ε ∧\n        |growth (count (cycleGraph m □ pathGraph n)) m n - μ| < ε",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A dominating set is a vertex subset $S$ such that every vertex belongs to $S$ or has a neighbor in $S$. Let $g(m,n)$ and $c(m,n)$ be the respective numbers of such subsets, counting each distinct subset of the labelled vertex set once. For each graph this count is its domination polynomial evaluated at $z=1$.",
+      "id": "ordinary-dominating-count",
+      "lean_fragment": "  let count {m n : ℕ} (G : SimpleGraph (Fin m × Fin n)) : ℕ :=\n    ((univ : Finset (Fin m × Fin n)).powerset.filter fun S =>\n      ∀ v, v ∈ (S : Set (Fin m × Fin n)) ∨\n        ∃ w ∈ (S : Set (Fin m × Fin n)), G.Adj v w).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\left|g(m,n)^{1/(mn)}-\\mu\\right|<\\varepsilon\\qquad\\text{and}\\qquad\\left|c(m,n)^{1/(mn)}-\\mu\\right|<\\varepsilon.$$",
+      "id": "per-vertex-normalization",
+      "lean_fragment": "  let growth (a m n : ℕ) : ℝ := (a : ℝ) ^ (1 / (m * n : ℕ) : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $\\varepsilon>0$ there is an integer $N\\ge3$ such that for all integers $m,n\\ge N$ both inequalities hold.",
+      "id": "joint-tail",
+      "lean_fragment": "∀ ε : ℝ, 0 < ε →\n      ∃ N : ℕ, 3 ≤ N ∧ ∀ m n : ℕ, N ≤ m → N ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "More precisely, prove that some $\\mu\\in[1,2]$ has the following property. For every $\\varepsilon>0$ there is an integer $N\\ge3$ such that for all integers $m,n\\ge N$ both inequalities hold.\n\n$$\\left|g(m,n)^{1/(mn)}-\\mu\\right|<\\varepsilon\\qquad\\text{and}\\qquad\\left|c(m,n)^{1/(mn)}-\\mu\\right|<\\varepsilon.$$\n\nThe two dimensions may grow independently, with unrestricted aspect ratio.",
+      "id": "common-limit",
+      "lean_fragment": "    ∃ μ : ℝ, μ ∈ Set.Icc 1 2 ∧ ∀ ε : ℝ, 0 < ε →\n      ∃ N : ℕ, 3 ≤ N ∧ ∀ m n : ℕ, N ≤ m → N ≤ n →\n        |growth (count (pathGraph m □ pathGraph n)) m n - μ| < ε ∧\n        |growth (count (cycleGraph m □ pathGraph n)) m n - μ| < ε",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e757335d9d11def3ceb79caa3b4e79c4bf9428d6",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target specifies the exact finite graph counts and requires one real limit with a common error cutoff for both families as their dimensions grow independently.",
+      "credit": "Stephan Mertens posed the growth-rate equality conjecture in 2024 after equation (22) and supplied numerical estimates. Trureturing proved the full joint-limit statement in MertensGridGrowth.result.",
+      "motivation": "The cylinder adds periodic edges along one direction of the grid. The conjecture asks whether changing that boundary changes the limiting per-vertex growth of the total number of dominating sets.",
+      "statement": "Prove that as $m,n\\to\\infty$ jointly, the per-vertex growth rates of the numbers of dominating sets in the grid and the cylinder converge to the same limit. More precisely, prove that some $\\mu\\in[1,2]$ has the following property. For every $\\varepsilon>0$ there is an integer $N\\ge3$ such that for all integers $m,n\\ge N$ both inequalities hold.\n\n$$\\left|g(m,n)^{1/(mn)}-\\mu\\right|<\\varepsilon\\qquad\\text{and}\\qquad\\left|c(m,n)^{1/(mn)}-\\mu\\right|<\\varepsilon.$$\n\nThe two dimensions may grow independently, with unrestricted aspect ratio.",
+      "title": "Mertens’s conjecture on equal domination growth for grids and cylinders"
+    },
+    "zh": {
+      "contribution": "Lean 目标定义两个有限图族的精确计数，并要求两个维度独立增长时，两种计数的每顶点增长率以共同的误差阈值趋向同一个实数。",
+      "credit": "Stephan Mertens 于 2024 年在式 (22) 后提出增长率相等的猜想并给出数值估计。Trureturing 的 MertensGridGrowth.result 证明了完整的联合极限命题。",
+      "motivation": "圆柱图在方格图的一个方向接上周期边界。原猜想关心这种边界变化是否改变全部支配集计数的每顶点增长率。",
+      "statement": "证明当 $m,n$ 同时趋于无穷时，方格图与圆柱图的支配集数的每顶点指数增长率收敛到同一极限。具体地，证明存在 $\\mu\\in[1,2]$，使得对每个 $\\varepsilon>0$，都存在整数 $N\\ge3$，对任意整数 $m,n\\ge N$，下列两个不等式同时成立。\n\n$$\\left|g(m,n)^{1/(mn)}-\\mu\\right|<\\varepsilon,\\qquad\\left|c(m,n)^{1/(mn)}-\\mu\\right|<\\varepsilon.$$\n\n两个维度可独立增长，长宽比任意。",
+      "title": "默滕斯关于方格图与圆柱图支配集增长率相等的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-210755-0C01-GridAndCylinderDominationGrowth",
+  "review_scope": {
+    "boundary_cases": "A cutoff of at least three stays within the usual cycle domain and makes both dimensions positive. Taking the maximum of any cutoff and three preserves joint convergence. The limit interval includes its endpoints.",
+    "correspondence": {
+      "conclusion": "One real value in the closed interval from one to two is the limit of both roots. Each positive tolerance is achieved simultaneously by every pair in a joint tail.",
+      "correspondence": "The two Finset counts instantiate the graph products from p. 2. Taking the reciprocal of the area gives equations (15) and (16), and the shared witness expresses the conjecture after equation (22).",
+      "definitions": "Pages 1 and 2 define ordinary domination and the two Cartesian graph products. Equation (1) at z equal to one counts all dominating subsets of a finite labelled graph.",
+      "hypotheses": "Positive dimensions and an ordinary cycle of length at least three suffice. In the limit, both coordinates are each at least a common natural cutoff of at least three.",
+      "reviewer": "site-review-acU36TEvBIaJAJl3x3d7Z0odwTsYmTot9ceNXIbm45s",
+      "scope": "The target records the full equality with joint existence on unrestricted dimension pairs. Its conclusion concerns only the grid and cylinder families named by the source conjecture.",
+      "source_statement": "Mertens conjectures equality of the grid and cylinder growth rates immediately after equation (22), arXiv v1, p. 20. Equations (15) and (16), p. 18, set the joint per-vertex normalization."
+    },
+    "dependencies": "The target imports Mathlib for graphs, finite sets, real powers and orders. Its quantifiers encode the limit directly. The later proof invokes the fixed Trureturing declaration separately.",
+    "domains": "The dimensions and cutoff are natural numbers in Lean. The source uses positive integer dimensions, so these natural dimensions cover its entire joint tail. The limit, tolerance, and normalized counts are real.",
+    "nonvacuity": "Each tail contains arbitrarily large pairs. The entire vertex set always dominates, and the powerset bound makes each positive-area root lie in the closed interval from one to two.",
+    "preparer": "site-publication-e757335d9d11def3ceb79caa3b4e79c4bf9428d6",
+    "reviewer": "site-review-acU36TEvBIaJAJl3x3d7Z0odwTsYmTot9ceNXIbm45s",
+    "source_sha256": "8cd758a1d82cc12c1385be601cfea6b895c5594e479b03c4544d6ee9481306dc",
+    "target_digest": "58130d2eada226848dee1bb8b5b121e6725e7212042e5ff23e5763e6d63e98e8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Stephan Mertens"
+    ],
+    "locator": "Section 5, p. 20, paragraph immediately after equation (22) in arXiv v1. Equations (15)–(16) give the joint growth limit and pp. 1–2 give the definitions.",
+    "path": "README.md",
+    "prior_credit": "Stephan Mertens posed the equality conjecture and gave numerical estimates for both growth rates in 2024. Trureturing gives a complete proof in MertensGridGrowth.result.",
+    "revision": "e757335d9d11def3ceb79caa3b4e79c4bf9428d6",
+    "sha256": "8cd758a1d82cc12c1385be601cfea6b895c5594e479b03c4544d6ee9481306dc"
+  },
+  "source_digest": "8cd758a1d82cc12c1385be601cfea6b895c5594e479b03c4544d6ee9481306dc",
+  "sources": {
+    "README.md": {
+      "sha256": "8cd758a1d82cc12c1385be601cfea6b895c5594e479b03c4544d6ee9481306dc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset SimpleGraph\n\ndef wishpool_target_prop : Prop := by\n  classical\n  let count {m n : ℕ} (G : SimpleGraph (Fin m × Fin n)) : ℕ :=\n    ((univ : Finset (Fin m × Fin n)).powerset.filter fun S =>\n      ∀ v, v ∈ (S : Set (Fin m × Fin n)) ∨\n        ∃ w ∈ (S : Set (Fin m × Fin n)), G.Adj v w).card\n  let growth (a m n : ℕ) : ℝ := (a : ℝ) ^ (1 / (m * n : ℕ) : ℝ)\n  exact\n    ∃ μ : ℝ, μ ∈ Set.Icc 1 2 ∧ ∀ ε : ℝ, 0 < ε →\n      ∃ N : ℕ, 3 ≤ N ∧ ∀ m n : ℕ, N ≤ m → N ≤ n →\n        |growth (count (pathGraph m □ pathGraph n)) m n - μ| < ε ∧\n        |growth (count (cycleGraph m □ pathGraph n)) m n - μ| < ε\n",
+    "state": "preparing",
+    "target_digest": "58130d2eada226848dee1bb8b5b121e6725e7212042e5ff23e5763e6d63e98e8"
+  },
+  "target_id": "proposition"
+}
