@@ -2,25 +2,30 @@
 import Target
 import D5.S3.Combinatorics.Graph.Domination.MertensGridGrowth
 
-open Finset SimpleGraph
 open D5.S3.Combinatorics.Graph
 open D5.S3.Combinatorics.Graph.Domination
 
-private theorem targetCount_eq {m n : ℕ} (G : SimpleGraph (Fin m × Fin n))
-    [DecidablePred (fun S : Finset (Fin m × Fin n) =>
+private noncomputable def targetCount {m n : ℕ} (G : SimpleGraph (Fin m × Fin n)) : ℕ := by
+  classical
+  exact (Finset.filter
+    (fun S : Finset (Fin m × Fin n) =>
       ∀ v, v ∈ (S : Set (Fin m × Fin n)) ∨
-        ∃ w ∈ (S : Set (Fin m × Fin n)), G.Adj v w)] :
-    ((univ : Finset (Fin m × Fin n)).powerset.filter (fun S =>
-      ∀ v, v ∈ (S : Set (Fin m × Fin n)) ∨
-        ∃ w ∈ (S : Set (Fin m × Fin n)), G.Adj v w)).card =
-      MertensGridGrowth.count G := by
-  unfold MertensGridGrowth.count DominatingSetAverage.domSets
-  apply congrArg Finset.card
-  ext S
-  simp only [Finset.mem_filter, SimpleGraph.IsDominating]
+        ∃ w ∈ (S : Set (Fin m × Fin n)), G.Adj v w)
+    (Finset.powerset (Finset.univ : Finset (Fin m × Fin n)))).card
 
--- Trureturing revision 5f1bb01d92f79c036c93b564d2a7931573620ef4.
+private theorem targetCount_eq {m n : ℕ} (G : SimpleGraph (Fin m × Fin n)) :
+    targetCount G = MertensGridGrowth.count G := by
+  classical
+  unfold targetCount MertensGridGrowth.count
+  apply congrArg Finset.card
+  apply Finset.ext
+  intro S
+  have hS : S ∈ (Finset.univ : Finset (Fin m × Fin n)).powerset :=
+    Finset.mem_powerset.mpr (Finset.subset_univ S)
+  simp only [Finset.mem_filter, hS, true_and, DominatingSetAverage.mem_domSets,
+    SimpleGraph.IsDominating]
+
 theorem wishpool_solution : wishpool_target_prop := by
-  simpa only [wishpool_target_prop, targetCount_eq, MertensGridGrowth.JointGrowth,
-    MertensGridGrowth.grid, MertensGridGrowth.cylinder, MertensGridGrowth.growth]
-    using MertensGridGrowth.result
+  have jointGrowth := MertensGridGrowth.result
+  simp only [MertensGridGrowth.JointGrowth, ← targetCount_eq] at jointGrowth
+  exact jointGrowth
